@@ -84,6 +84,10 @@ export default function App() {
       ) : (
         <TodoList todos={todos} onToggle={handleToggle} onDelete={handleDelete} />
       )}
+
+      <footer className="muted">
+        <p>Check a task to mark it complete.</p>
+      </footer>
     </main>
   )
 }

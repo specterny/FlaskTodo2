@@ -24,7 +24,8 @@ services:
       - "3306:3306"
     healthcheck:
       # backend waits for this to pass before it starts (see depends_on below).
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-ppassword"]
+      # Use TCP so the socket-only MySQL initialization server cannot pass the check.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-ppassword"]
       interval: 10s
       timeout: 5s
       retries: 10

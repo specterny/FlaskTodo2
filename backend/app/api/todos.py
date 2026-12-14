@@ -21,6 +21,13 @@ def list_todos():
     return jsonify([t.to_dict() for t in todos]), 200
 
 
+@bp.get("/count")
+def count_todos():
+    """Count all todos, including completed items."""
+    total = db.session.scalar(db.select(db.func.count(Todo.id)))
+    return jsonify(count=total), 200
+
+
 @bp.post("")
 def create_todo():
     """POST /api/todos -> 201 created, or 400 if title is missing/empty."""
